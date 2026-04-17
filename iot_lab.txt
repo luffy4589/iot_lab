@@ -1,0 +1,433 @@
+int ledPin = 13; 
+void setup() { 
+pinMode(ledPin, OUTPUT); 
+} 
+void loop() { 
+digitalWrite(ledPin, HIGH); 
+delay(1000); 
+digitalWrite(ledPin, LOW); 
+delay(1000);} 
+
+int ledPin = D2; 
+void setup() { 
+pinMode(ledPin, OUTPUT); 
+} 
+void loop() { 
+digitalWrite(ledPin, HIGH); 
+delay(1000); 
+digitalWrite(ledPin, LOW); 
+delay(1000); 
+}
+
+LDR
+
+int ldrPin = A0; 
+int ledPin = 9; 
+int ldrValue = 0; 
+int threshold = 500; 
+void setup() 
+{ 
+pinMode(ledPin, OUTPUT); 
+Serial.begin(9600); 
+}
+void loop() 
+{ 
+} 
+ldrValue = analogRead(ldrPin); 
+Serial.println(ldrValue); 
+if(ldrValue < threshold) 
+{ 
+} 
+digitalWrite(ledPin, HIGH); 
+else 
+{ 
+} 
+digitalWrite(ledPin, LOW); 
+delay(500);
+}
+
+int ldrPin = A0; 
+int ledPin = D2; 
+int ldrValue = 0; 
+int threshold = 500; 
+void setup() 
+{ 
+pinMode(ledPin, OUTPUT); 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+} 
+ldrValue = analogRead(ldrPin); 
+Serial.print("LDR Value: "); 
+Serial.println(ldrValue); 
+if(ldrValue < threshold) 
+{ 
+} 
+digitalWrite(ledPin, HIGH); 
+else 
+{ 
+} 
+digitalWrite(ledPin, LOW); 
+delay(500);
+
+thermistor
+
+const int thermistorPin = A0; 
+void setup() 
+{ 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+int value = analogRead(thermistorPin); 
+float voltage = value * (5.0 / 1023.0); 
+float temperature = (voltage - 0.5) * 100; 
+Serial.print("Temperature: "); 
+Serial.print(temperature); 
+Serial.println(" °C"); 
+delay(1000); 
+}
+
+#include <math.h> 
+int thermistorPin = A0; 
+double temp; 
+void setup() 
+{ 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+int analogValue = analogRead(thermistorPin); 
+double resistance = (1023.0 / analogValue - 1) * 10000; 
+temp = 1 / (log(resistance / 10000) / 3950 + 1 / 298.15); 
+temp = temp - 273.15; 
+Serial.print("Temperature: "); 
+Serial.print(temp); 
+Serial.println(" °C"); 
+delay(1000); 
+}
+
+Ultrasonic sensor
+
+#define trigPin 9 
+#define echoPin 10 
+#define ledPin 13 
+long duration; 
+float distance; 
+void setup() 
+{ 
+Serial.begin(9600); 
+pinMode(trigPin, OUTPUT); 
+pinMode(echoPin, INPUT); 
+pinMode(ledPin, OUTPUT); 
+
+} 
+void loop() 
+{ 
+} 
+digitalWrite(trigPin, LOW); 
+delayMicroseconds(2); 
+digitalWrite(trigPin, HIGH); 
+delayMicroseconds(10); 
+digitalWrite(trigPin, LOW); 
+duration = pulseIn(echoPin, HIGH); 
+distance = duration * 0.034 / 2; 
+Serial.print("Distance: "); 
+Serial.print(distance); 
+Serial.println(" cm"); 
+if(distance < 20) { 
+digitalWrite(ledPin, HIGH); 
+delay(200); 
+digitalWrite(ledPin, LOW); 
+delay(200); } 
+else 
+digitalWrite(ledPin, LOW); 
+delay(200);
+
+#define trigPin D1 
+#define echoPin D2 
+#define ledPin D5 
+long duration; 
+float distance; 
+void setup() 
+{ 
+Serial.begin(9600); 
+pinMode(trigPin, OUTPUT); 
+pinMode(echoPin, INPUT); 
+void loop() 
+{ 
+} 
+digitalWrite(trigPin, LOW); 
+delayMicroseconds(2); 
+digitalWrite(trigPin, HIGH); 
+delayMicroseconds(10); 
+digitalWrite(trigPin, LOW); 
+duration = pulseIn(echoPin, HIGH); 
+distance = duration * 0.034 / 2; 
+Serial.print("Distance: "); 
+Serial.print(distance); 
+Serial.println(" cm"); 
+if(distance < 20) { 
+digitalWrite(ledPin, HIGH); 
+delay(200); 
+digitalWrite(ledPin, LOW); 
+delay(200); } 
+else 
+digitalWrite(ledPin, LOW); 
+delay(200);
+
+IR with servo motor
+
+#include <Servo.h> 
+Servo myServo; 
+int irPin = 7; 
+int irValue; 
+void setup() 
+{ 
+pinMode(irPin, INPUT); 
+myServo.attach(9); 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+irValue = digitalRead(irPin); 
+if(irValue == LOW) 
+{ 
+Serial.println("Object Detected"); 
+myServo.write(90); 
+} 
+else{ 
+Serial.println("No Object"); 
+myServo.write(0);} 
+delay(500); 
+}
+
+#include <Servo.h> 
+Servo myServo; 
+int irPin = D2; 
+int irValue; 
+void setup() 
+{ 
+pinMode(irPin, INPUT); 
+myServo.attach(D5); 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+irValue = digitalRead(irPin); 
+if(irValue == LOW) 
+{ 
+Serial.println("Object Detected"); 
+myServo.write(90); 
+} 
+else 
+{ 
+Serial.println("No Object"); 
+myServo.write(0); 
+} 
+delay(500); 
+}
+
+Accelerometer
+
+int xPin = A0; 
+int yPin = A1; 
+int zPin = A2; 
+int led1 = 8; 
+int led2 = 9; 
+int xValue; 
+void setup() 
+{ 
+pinMode(led1, OUTPUT); 
+pinMode(led2, OUTPUT); 
+Serial.begin(9600); 
+} 
+void loop() 
+{ 
+xValue = analogRead(xPin); 
+Serial.print("X-axis: "); 
+Serial.println(xValue); 
+if(xValue > 550) 
+{ 
+digitalWrite(led1, HIGH); 
+digitalWrite(led2, LOW); 
+} 
+else if(xValue < 450) 
+{ 
+digitalWrite(led1, LOW); 
+digitalWrite(led2, HIGH); 
+} 
+else 
+{ 
+digitalWrite(led1, LOW); 
+digitalWrite(led2, LOW); 
+} 
+delay(300); 
+}
+
+int xPin = A0; 
+int led1 = D5; 
+int led2 = D6; 
+int xValue; 
+void setup() 
+{ 
+} 
+pinMode(led1, OUTPUT); 
+pinMode(led2, OUTPUT); 
+Serial.begin(9600); 
+void loop() 
+{ 
+xValue = analogRead(xPin); 
+Serial.print("X-axis Value: "); 
+Serial.println(xValue); 
+if(xValue > 600) 
+{ 
+} 
+digitalWrite(led1, HIGH); 
+digitalWrite(led2, LOW); 
+else if(xValue < 400) 
+{ 
+} 
+digitalWrite(led1, LOW); 
+digitalWrite(led2, HIGH); 
+else 
+{ 
+} 
+digitalWrite(led1, LOW); 
+digitalWrite(led2, LOW); 
+delay(300); 
+}
+
+Potentiometer
+
+#include <Servo.h>
+
+Servo myServo;  
+int potPin = A0;  
+int val = 0;       
+int angle = 0;     
+
+void setup() {
+  myServo.attach(9);  
+}
+
+void loop() {
+  val = analogRead(potPin);
+  
+  angle = map(val, 0, 1023, 0, 180);
+  
+  myServo.write(angle);
+  
+  delay(15);
+}
+
+Bluetooth
+
+char data; 
+int led = 8; 
+void setup() 
+{ 
+} 
+pinMode(led, OUTPUT); 
+Serial.begin(9600); 
+Serial1.begin(9600);  // HC-05 communication 
+void loop() 
+{ 
+if(Serial1.available()) 
+{ 
+} 
+data = Serial1.read(); 
+if(data == '1') 
+{ 
+} 
+digitalWrite(led, HIGH); 
+Serial.println("LED ON"); 
+if(data == '0') 
+{ 
+} 
+digitalWrite(led, LOW); 
+Serial.println("LED OFF");
+}
+}
+
+Wifi
+
+#include <ESP8266WiFi.h> 
+const char* ssid = "IQOO"; 
+const char* password = "hello123"; 
+WiFiServer server(80); 
+int ledPin = D2; 
+void setup() 
+{ 
+pinMode(ledPin, OUTPUT); 
+Serial.begin(115200); 
+WiFi.begin(ssid, password); 
+while (WiFi.status() != WL_CONNECTED) 
+{ 
+} 
+delay(500); 
+Serial.print("."); 
+Serial.println(""); 
+Serial.println("WiFi connected"); 
+Serial.println(WiFi.localIP()); 
+server.begin(); 
+} 
+void loop() 
+{ 
+WiFiClient client = server.available(); 
+if (!client) 
+{ 
+} 
+return; 
+String request = client.readStringUntil('\r'); 
+client.flush(); 
+if (request.indexOf("/LEDON") != -1) 
+{ 
+} 
+digitalWrite(ledPin, HIGH); 
+if (request.indexOf("/LEDOFF") != -1) 
+{ 
+digitalWrite(ledPin, LOW); 
+} 
+} 
+Output : 
+client.println("HTTP/1.1 200 OK"); 
+client.println("Content-Type: text/html"); 
+client.println(""); 
+client.println("<h1>NodeMCU LED Control</h1>"); 
+client.println("<a href=\"/LEDON\"><button>LED ON</button></a>"); 
+client.println("<a href=\"/LEDOFF\"><button>LED OFF</button></a>"); 
+delay(1);
+}
+
+camera module
+
+from picamera2 import Picamera2 
+import cv2 
+import time 
+# Initialize camera 
+picam2 = Picamera2() 
+# Configure camera for preview 
+picam2.start() 
+print("Camera started...") 
+print("Press 'c' to capture image") 
+
+print("Press 'q' to stop recording") 
+while True: 
+# Capture frame from camera 
+frame = picam2.capture_array() 
+# Show camera preview 
+cv2.imshow("Raspberry Pi Camera", frame) 
+key = cv2.waitKey(1) & 0xFF 
+# Capture image when 'c' is pressed 
+if key == ord('c'): 
+filename = "captured_image.jpg" 
+cv2.imwrite(filename, frame) 
+print("Image captured and saved as", filename) 
+# Quit when 'q' is pressed 
+elif key == ord('q'): 
+print("Stopping camera...") 
+break 
+# Release resources 
+cv2.destroyAllWindows()
